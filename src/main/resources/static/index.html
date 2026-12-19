@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compara los tres modelos eléctricos de Vértice y elige una fecha para probarlos. Concesionario ficticio de Jorge Pallol.">
+  <title>Vértice · Gama eléctrica</title>
+  <link rel="icon" href="vertice.svg">
+  <link rel="stylesheet" href="vertice.css">
+  <script defer src="vertice.js"></script>
+</head>
+<body>
+  <header>
+    <a class="marca" href="#gama"><img src="vertice.svg" alt="" width="42" height="32">Vértice</a>
+    <nav aria-label="Principal">
+      <a href="#modelos">Modelos</a>
+      <button class="comparar" aria-haspopup="dialog">Comparar</button>
+    </nav>
+    <button class="accion pedir" aria-haspopup="dialog">Pedir una prueba <span aria-hidden="true">↗</span></button>
+  </header>
+  <main>
+    <section id="gama" aria-label="Gama eléctrica" aria-roledescription="carrusel">
+      <div class="escena"><img src="alba.jpg" fetchpriority="high" alt="Alba GT rojo junto al Mediterráneo"></div>
+      <div class="ficha" aria-live="polite" aria-atomic="true">
+        <p id="serie">Gran turismo eléctrico</p>
+        <h1>Alba GT</h1>
+        <dl>
+          <div><dt>Autonomía</dt><dd id="autonomia">620 km</dd></div>
+          <div><dt>Potencia</dt><dd id="potencia">480 CV</dd></div>
+          <div><dt>0 a 100 km/h</dt><dd id="aceleracion">3,8 s</dd></div>
+        </dl>
+      </div>
+      <div class="mandos">
+        <span id="contador">01 / 03</span>
+        <button id="anterior" aria-label="Modelo anterior">←</button>
+        <button id="siguiente" aria-label="Modelo siguiente">→</button>
+      </div>
+    </section>
+    <section id="modelos" aria-label="Elegir modelo"></section>
+    <div class="pie-gama">
+      <p>Modelos y prestaciones ficticios.</p>
+      <button class="comparar" aria-haspopup="dialog">Comparar modelos <span aria-hidden="true">↗</span></button>
+    </div>
+    <noscript>Activa JavaScript para cambiar de modelo, comparar prestaciones y solicitar una prueba.</noscript>
+  </main>
+  <footer>
+    <span>Vértice · Jorge Pallol Trigueros</span>
+    <a id="retorno" hidden href="../../proyectos.html">← Portfolio</a>
+  </footer>
+
+  <dialog id="comparativa" aria-labelledby="tit-comparar">
+    <button class="cerrar" aria-label="Cerrar">×</button>
+    <h2 id="tit-comparar">Comparar modelos</h2>
+    <div id="tabla"></div>
+    <p>Selecciona un modelo para verlo en la galería. Las cifras son orientativas para esta demostración.</p>
+  </dialog>
+  <dialog id="solicitud" aria-labelledby="tit-prueba">
+    <button class="cerrar" aria-label="Cerrar">×</button>
+    <h2 id="tit-prueba">Prueba de conducción</h2>
+    <form method="post" autocomplete="off">
+      <p id="aviso" role="status"></p>
+      <button type="button" class="ejemplo" hidden>Rellenar con datos ficticios</button>
+      <div class="campos">
+        <label>Modelo<select name="modelo" required></select></label>
+        <label>Fecha preferida<input type="date" name="fecha" required></label>
+        <label>Nombre<input name="nombre" maxlength="60" required></label>
+        <label>Apellidos<input name="apellidos" maxlength="60" required></label>
+        <label class="ancho">Correo electrónico<input name="correo" type="email" maxlength="150" required></label>
+      </div>
+      <p id="error" role="alert"></p>
+      <button type="submit" class="accion" disabled>Solicitar prueba</button>
+    </form>
+    <div id="confirmacion" tabindex="-1" hidden>
+      <p id="resultado"></p>
+      <button class="accion cerrar-fin">Volver a la gama</button>
+    </div>
+  </dialog>
+</body>
+</html>
