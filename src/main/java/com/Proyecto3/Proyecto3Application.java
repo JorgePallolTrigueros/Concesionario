@@ -1,34 +1,25 @@
 package com.Proyecto3;
 
-import java.util.Arrays;
-import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Profile;
+import org.springframework.jdbc.datasource.embedded.EmbeddedDatabase;
+import org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseBuilder;
+import org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseType;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration;
 
-import com.Proyecto3.entities.Usuario;
-import com.Proyecto3.repositorios.UsuarioRepository;
+@SpringBootApplication(exclude = UserDetailsServiceAutoConfiguration.class)
+public class Proyecto3Application {
+    // La demostración siempre crea su propia base en memoria, aunque haya otra URL en el entorno.
+    @Bean(destroyMethod = "shutdown")
+    @Profile("!mysql")
+    EmbeddedDatabase demoDataSource() {
+        return new EmbeddedDatabaseBuilder().generateUniqueName(true)
+                .setType(EmbeddedDatabaseType.H2).build();
+    }
 
-
-@SpringBootApplication
-public class Proyecto3Application implements CommandLineRunner{
-
-	@Autowired
-	private UsuarioRepository usuarfioRepository;
-	
-	public static void main(String[] args) {
-		SpringApplication.run(Proyecto3Application.class, args);
-	}
-
-	@Override
-	public void run(String... args) throws Exception {
-	
-		Usuario usuario1 = new Usuario ("Jorge","Pallol","jorgepallol1@gmail.com","541298S");
-		List<Usuario> usua =  Arrays.asList(usuario1);
-		
-		//usuarfioRepository.save(usua);
-		
-	}
-
+    public static void main(String[] args) {
+        SpringApplication.run(Proyecto3Application.class, args);
+    }
 }
